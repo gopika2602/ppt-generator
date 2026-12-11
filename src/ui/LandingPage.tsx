@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowDown, ArrowRight, BookOpen, Check, ChevronRight, Download, Heart, Languages, Layers3, Menu, Play, Sparkles, WandSparkles, X } from 'lucide-react';
 import { themes } from '../engine/themes';
 
-type LandingPageProps = { onLogin: () => void; onRegister: () => void; onGuest: () => void };
+type LandingPageProps = { onLogin: () => void; onRegister: () => void };
 
 const featureCards = [
   { icon: WandSparkles, title: 'Lyrics to slides, naturally', text: 'Detect verses and repeated choruses, then split each section into projector-friendly slides.' },
@@ -19,7 +19,7 @@ const steps = [
   ['03', 'Create and present', 'Review every slide, make adjustments, then present live or download your deck.'],
 ];
 
-export default function LandingPage({ onLogin, onRegister, onGuest }: LandingPageProps) {
+export default function LandingPage({ onLogin, onRegister }: LandingPageProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const themeNames = ['Heavenly Sunrise', 'Deep Worship', 'Creation of God', 'The Cross', 'Royal Glory', 'Still Waters', 'Heavenly Clouds', 'Christmas Glory'];
   const previews = themeNames.map((name) => themes.find((theme) => theme.category === name && theme.image) ?? themes.find((theme) => theme.category === name)!);
@@ -33,7 +33,7 @@ export default function LandingPage({ onLogin, onRegister, onGuest }: LandingPag
       <nav className={`marketing-links ${menuOpen?'open':''}`} aria-label="Main navigation">
         <a className="active" href="#home" onClick={()=>setMenuOpen(false)}>Home</a><a href="#features" onClick={()=>setMenuOpen(false)}>Features</a><a href="#how-it-works" onClick={()=>setMenuOpen(false)}>How it works</a><a href="#themes" onClick={()=>setMenuOpen(false)}>Themes</a><a href="#about" onClick={()=>setMenuOpen(false)}>About</a>
       </nav>
-      <div className="marketing-nav-actions"><button className="marketing-login" onClick={onLogin}>Log in</button><button className="marketing-start" onClick={onRegister}>Get started <ArrowRight size={15}/></button><button className="marketing-menu" aria-label={menuOpen?'Close navigation':'Open navigation'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?<X size={18}/>:<Menu size={18}/>}</button></div>
+      <div className="marketing-nav-actions"><button className="marketing-login" onClick={onLogin}>Log in</button><button className="marketing-start" onClick={onRegister}>Create account <ArrowRight size={15}/></button><button className="marketing-menu" aria-label={menuOpen?'Close navigation':'Open navigation'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?<X size={18}/>:<Menu size={18}/>}</button></div>
     </header>
 
     <main>
@@ -44,8 +44,7 @@ export default function LandingPage({ onLogin, onRegister, onGuest }: LandingPag
           <div className="peace-eyebrow"><span/> A QUIETER WAY TO CREATE WORSHIP SLIDES</div>
           <h1>Let every word<br/>find its <em>light.</em></h1>
           <p className="peace-hero-copy">Transform worship lyrics and Bible verses into beautiful, presentation-ready slides in moments.</p>
-          <div className="peace-hero-actions"><button className="peace-button primary" onClick={onRegister}>Get started <ArrowRight size={17}/></button><a className="peace-button secondary" href="#features">Explore features <ArrowDown size={15}/></a></div>
-          <button className="peace-guest-link" onClick={onGuest}>Try the local workspace without an account <ArrowRight size={13}/></button>
+          <div className="peace-hero-actions"><button className="peace-button primary" onClick={onRegister}>Create account <ArrowRight size={17}/></button><a className="peace-button secondary" href="#features">Explore features <ArrowDown size={15}/></a></div>
           <div className="peace-proof"><span><Check size={13}/> Tamil + English</span><span><Check size={13}/> Editable PowerPoint</span><span><Check size={13}/> Full-screen presenting</span></div>
         </div>
         <div className="peace-preview-wrap" aria-label="Example worship slide preview">
@@ -76,7 +75,7 @@ export default function LandingPage({ onLogin, onRegister, onGuest }: LandingPag
         <div className="peace-theme-strip">{previews.map((theme,index)=><button key={theme.id} className={`peace-theme-tile theme-tile-${index+1}`} onClick={onRegister} style={{background:theme.image?`linear-gradient(180deg,#11132100 22%,#0b0d16d9 100%),url(${theme.image}) center / cover no-repeat`:theme.background}}><span>{theme.name}</span><i><ArrowRight size={14}/></i></button>)}</div>
       </section>
 
-      <section className="peace-final-cta" id="about"><div className="peace-cta-glow"/><div className="peace-eyebrow"><span/> FOR THE MOMENTS THAT MATTER</div><h2>Make every worship<br/>presentation <em>beautiful.</em></h2><p>Bring your lyrics, your team, and your next gathering into PEACE SLIDES.</p><button className="peace-button primary" onClick={onRegister}>Get started <ArrowRight size={17}/></button></section>
+      <section className="peace-final-cta" id="about"><div className="peace-cta-glow"/><div className="peace-eyebrow"><span/> FOR THE MOMENTS THAT MATTER</div><h2>Make every worship<br/>presentation <em>beautiful.</em></h2><p>Bring your lyrics, your team, and your next gathering into PEACE SLIDES.</p><button className="peace-button primary" onClick={onRegister}>Create account <ArrowRight size={17}/></button></section>
     </main>
     <footer className="peace-footer"><a className="marketing-brand" href="#home"><span className="marketing-brand-mark"><BookOpen size={17}/></span><span>PEACE <b>SLIDES</b><small>WORSHIP PRESENTATION STUDIO</small></span></a><span>Made with care for the gathered church.</span><a href="#home">Back to top <ChevronRight size={14}/></a></footer>
   </div>;

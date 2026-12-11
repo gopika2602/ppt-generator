@@ -1,6 +1,6 @@
 # PEACE SLIDES
 
-React, TypeScript, and Vite worship presentation app. Quick Mode creates lyric slides and selects a worship theme automatically. Studio Mode provides detailed layout and typography controls. Guests can keep temporary projects in browser IndexedDB; signed-in users store songs, favourites, and preferences in Supabase.
+React, TypeScript, and Vite worship presentation app. Quick Mode creates lyric slides and selects a worship theme automatically. Studio Mode provides detailed layout and typography controls. Sign-in is required to enter the application. Existing browser IndexedDB projects are preserved and can be copied into an account after an explicit confirmation.
 
 ## Local development
 
@@ -19,7 +19,9 @@ Run `npm run build` to create the Vite production build.
 4. In Supabase Auth URL configuration, set the Site URL to the deployed PEACE SLIDES origin and add local development and production origins to the Redirect URLs allow list. Password reset and email confirmation links return to the app root.
 5. For Vercel, configure the same three public variables for Preview and Production as appropriate. Only the Supabase URL and publishable/anon key are used in the browser. Never use a service-role key in a `VITE_*` variable.
 
-The migration creates `profiles`, `user_favourites`, `user_preferences`, and `saved_songs`. RLS policies use `auth.uid()` so each signed-in user can only read or change their own rows. Supabase Auth stores and verifies password credentials; this app never stores plaintext passwords. Guest projects remain local and are not automatically uploaded at sign-in.
+The historical migration creates `profiles`, `user_favourites`, `user_preferences`, and `saved_songs`. Its owner-scoped RLS policies restrict ordinary users to their own rows. Supabase Auth stores and verifies password credentials; this app never stores plaintext passwords. Do not edit or replace the historical migration.
+
+Production remains `https://peace-slides.vercel.app`. The current Vercel project could not be inspected from this session because no project is linked locally and the available Vercel integration did not return the deployment. Do not change the project domain while diagnosing the Vercel connection.
 
 ## Features
 

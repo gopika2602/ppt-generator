@@ -5,7 +5,15 @@ const server = await createServer({ configFile: './vite.config.ts', server: { mi
 try {
   const { titleFromLyrics, detectSections, generateSlides } = await server.ssrLoadModule('/src/engine/lyrics.ts');
   const { selectDesign } = await server.ssrLoadModule('/src/engine/design.ts');
+  const { themes, getTheme } = await server.ssrLoadModule('/src/engine/themes.ts');
   const { exportProject } = await server.ssrLoadModule('/src/engine/pptx.ts');
+  const luxuryNames = ['Royal Gold', 'Heavenly Champagne', 'Emerald Majesty', 'Midnight Glory', 'Amethyst Throne', 'Celestial Ivory'];
+  const luxuryThemes = themes.filter(theme => theme.category === 'Luxury Collection');
+  assert.deepEqual(luxuryThemes.map(theme => theme.name), luxuryNames);
+  for (const luxuryTheme of luxuryThemes) {
+    assert.equal(getTheme(luxuryTheme.id).id, luxuryTheme.id);
+    assert.ok(generateSlides([{ id: 'luxury-check', label: 'Chorus', lines: ['Praise the Lord', 'கர்த்தரைப் போற்றுங்கள்'] }], luxuryTheme.id).every(slide => slide.themeId === luxuryTheme.id), 'one selected luxury design remains consistent across generated slides');
+  }
   assert.equal(titleFromLyrics('\n\n  நன்றி இயேசுவே உம்மைத் துதிப்பேன்'), 'நன்றி இயேசுவே உம்மைத் துதிப்பேன்');
   assert.equal(titleFromLyrics('  Hope for the new dawn'), 'Hope for the new');
   assert.equal(titleFromLyrics('அன்பே'), 'அன்பே');
@@ -28,7 +36,7 @@ try {
     panelOpacity: 28, glow: 35, textColor: '#fffaf0', panel: true, bold: true, italic: false, textAlign: 'center', watermarkVisible: true, watermarkOpacity: 40,
   };
   await exportProject(project);
-  console.log(JSON.stringify({ lyricTitle: titleFromLyrics('\nநன்றி இயேசுவே உம்மைத் துதிப்பேன்'), sections: sections.length, longSlides: longSlides.length, crossRelevantPicks: crossPicks.filter(category => category === 'The Cross').length, variedThemes: varied.size, pptx: 'Peace Slides V4 Export Check.pptx' }));
+  console.log(JSON.stringify({ lyricTitle: titleFromLyrics('\nநன்றி இயேசுவே உம்மைத் துதிப்பேன்'), sections: sections.length, longSlides: longSlides.length, crossRelevantPicks: crossPicks.filter(category => category === 'The Cross').length, variedThemes: varied.size, luxuryThemes: luxuryThemes.length, pptx: 'Peace Slides V4 Export Check.pptx' }));
 } finally {
   await server.close();
 }

@@ -31,7 +31,13 @@ make('cloud-dream','Promise of Heaven','Heavenly Clouds','linear-gradient(155deg
 make('cloud-min','Lavender Sky','Heavenly Clouds','linear-gradient(135deg,#4d4c79,#8c82aa 55%,#d6b4cf)','#f6e8fc','Minimal'),
 make('christmas','Holy Night','Christmas Glory','radial-gradient(ellipse at 52% 40%,#a8734c 0%,#354b5c 38%,#142c3d 72%,#101b2c 100%)','#f3d28a'),
 make('christmas-star','Star of Bethlehem','Christmas Glory','linear-gradient(145deg,#142438,#455768 52%,#9a6556)','#ffdf9a','Illustrated'),
-make('christmas-min','Noel','Christmas Glory','linear-gradient(135deg,#182738,#263c48 55%,#79534a)','#f1d29b','Minimal')
+make('christmas-min','Noel','Christmas Glory','linear-gradient(135deg,#182738,#263c48 55%,#79534a)','#f1d29b','Minimal'),
+make('luxury-royal-gold','Royal Gold','Luxury Collection','radial-gradient(ellipse at 50% 18%,#80652e55 0%,transparent 40%),radial-gradient(ellipse at 50% 100%,#5f4425 0%,#201c1a 45%,#101216 100%)','#f0d18a','#fff8e8'),
+make('luxury-heavenly-champagne','Heavenly Champagne','Luxury Collection','radial-gradient(ellipse at 50% 10%,#fff1cf 0%,#d2b68a 20%,transparent 54%),linear-gradient(160deg,#4a4050 0%,#302b38 48%,#171923 100%)','#f4ddb0','#fffaf0'),
+make('luxury-emerald-majesty','Emerald Majesty','Luxury Collection','radial-gradient(ellipse at 50% 0%,#78a77a40 0%,transparent 48%),radial-gradient(ellipse at 50% 100%,#1e5844 0%,#12372f 46%,#101c22 100%)','#c7d79c','#f4f6e9'),
+make('luxury-midnight-glory','Midnight Glory','Luxury Collection','radial-gradient(ellipse at 50% 12%,#6678a944 0%,transparent 46%),linear-gradient(150deg,#1c2944 0%,#121a30 52%,#0c101d 100%)','#d8c38c','#f8f4e8'),
+make('luxury-amethyst-throne','Amethyst Throne','Luxury Collection','radial-gradient(ellipse at 50% 8%,#b69ad044 0%,transparent 48%),linear-gradient(150deg,#3b2d55 0%,#241d3a 50%,#11131f 100%)','#e2c7ef','#fff8f4'),
+make('luxury-celestial-ivory','Celestial Ivory','Luxury Collection','radial-gradient(ellipse at 50% 0%,#fff8e6 0%,#d9c9ad 24%,transparent 60%),linear-gradient(155deg,#605b63 0%,#393640 48%,#1e2029 100%)','#f5e4bd','#fffdf7')
 ];
 export const getTheme=(id:string)=>themes.find(t=>t.id===id)||themes[0];
 export const watermarkColor=(themeId:string)=>{const theme=getTheme(themeId);const colors=theme.background.match(/#[0-9a-f]{6}/gi)||[];if(!colors.length)return theme.text||'#fffaf0';const luminance=colors.map(color=>{const r=parseInt(color.slice(1,3),16),g=parseInt(color.slice(3,5),16),b=parseInt(color.slice(5,7),16);return .2126*r+.7152*g+.0722*b}).reduce((a,b)=>a+b,0)/colors.length;return luminance>155?'#22242a':theme.text||'#fffaf0'};
