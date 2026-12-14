@@ -3,4 +3,6 @@ import { createRoot } from 'react-dom/client';
 import App from './ui/App';
 import './ui/styles.css';
 import './ui/marketing.css';
-createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+import './ui/seasonal.css';
+import SeasonalTheme from './ui/SeasonalTheme';
+createRoot(document.getElementById('root')!).render(<React.StrictMode><SeasonalTheme><App/></SeasonalTheme></React.StrictMode>);

@@ -1,0 +1,130 @@
+.seasonal-shell {
+  --season-accent: #d5b578;
+  --season-edge: rgba(213, 181, 120, .2);
+  --season-glow: rgba(213, 181, 120, .1);
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+.seasonal-shell[data-season='winter'] {
+  --season-accent: #c5e5f5;
+  --season-edge: rgba(177, 218, 239, .36);
+  --season-glow: rgba(158, 207, 232, .13);
+}
+
+.seasonal-shell[data-season='new-year'] {
+  --season-accent: #e7cf9a;
+  --season-edge: rgba(231, 207, 154, .36);
+  --season-glow: rgba(231, 207, 154, .12);
+}
+
+.seasonal-shell .marketing-nav,
+.seasonal-shell .peace-auth-nav,
+.seasonal-shell .topbar {
+  border-color: var(--season-edge);
+  box-shadow: 0 1px 18px var(--season-glow);
+}
+
+.seasonal-shell .brand-mark,
+.seasonal-shell .marketing-brand-mark,
+.seasonal-shell .peace-auth-mark {
+  border-color: var(--season-edge);
+  box-shadow: 0 0 18px var(--season-glow);
+}
+
+.seasonal-shell .nav-item.selected {
+  box-shadow: inset 2px 0 var(--season-accent), 0 0 18px var(--season-glow);
+}
+
+.seasonal-shell .peace-eyebrow > span,
+.seasonal-shell .peace-eyebrow > svg {
+  color: var(--season-accent);
+}
+
+.seasonal-decor {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.seasonal-shell:has(.slide-canvas) .seasonal-decor,
+.seasonal-shell:has(.live-slide) .seasonal-decor {
+  display: none;
+}
+
+.seasonal-snowflake {
+  position: absolute;
+  top: -8vh;
+  color: #d8eef8;
+  opacity: .42;
+  filter: drop-shadow(0 0 7px rgba(197, 229, 245, .5));
+  animation: seasonal-snowfall linear infinite;
+}
+
+.seasonal-firework {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #f5dfaa;
+  box-shadow: 0 0 8px 2px rgba(245, 223, 170, .74), 0 0 22px 6px rgba(182, 199, 226, .2);
+  animation: seasonal-sparkle 4.8s ease-in-out infinite;
+}
+
+.seasonal-firework::before,
+.seasonal-firework::after {
+  position: absolute;
+  inset: -18px;
+  border: 1px solid rgba(244, 222, 176, .56);
+  border-radius: 50%;
+  content: '';
+  opacity: 0;
+  animation: seasonal-burst 4.8s ease-out infinite;
+}
+
+.seasonal-firework::after {
+  inset: -10px;
+  border-color: rgba(209, 222, 239, .6);
+  animation-delay: 1.4s;
+}
+
+@keyframes seasonal-snowfall {
+  from { transform: translate3d(0, -8vh, 0) rotate(0); }
+  to { transform: translate3d(22px, 112vh, 0) rotate(180deg); }
+}
+
+@keyframes seasonal-sparkle {
+  0%, 100% { opacity: .32; transform: scale(.8); }
+  50% { opacity: .9; transform: scale(1.2); }
+}
+
+@keyframes seasonal-burst {
+  0%, 12% { opacity: 0; transform: scale(.25); }
+  20% { opacity: .65; }
+  48%, 100% { opacity: 0; transform: scale(1.6); }
+}
+
+@media (max-width: 640px) {
+  .seasonal-decor { opacity: .68; }
+  .seasonal-snowflake:nth-child(even) { display: none; }
+  .seasonal-firework:nth-child(3) { display: none; }
+  .seasonal-shell .marketing-nav,
+  .seasonal-shell .peace-auth-nav,
+  .seasonal-shell .topbar { box-shadow: 0 1px 12px var(--season-glow); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-snowflake,
+  .seasonal-firework,
+  .seasonal-firework::before,
+  .seasonal-firework::after {
+    animation: none !important;
+  }
+
+  .seasonal-snowflake { display: none; }
+  .seasonal-firework { opacity: .55; }
+  .seasonal-firework::before { opacity: .3; transform: scale(.8); }
+}
