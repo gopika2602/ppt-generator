@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowRight, BookOpen, Check, ChevronRight, Download, Heart, Languages, Layers3, Menu, Play, Sparkles, WandSparkles, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, ChevronRight, Download, Heart, Languages, Layers3, Menu, Play, WandSparkles, X } from 'lucide-react';
 import { themes } from '../engine/themes';
 
 type LandingPageProps = { onLogin: () => void; onRegister: () => void };
@@ -27,7 +27,7 @@ export default function LandingPage({ onLogin, onRegister }: LandingPageProps) {
   return <div className="marketing-site">
     <header className="marketing-nav">
       <a className="marketing-brand" href="#home" aria-label="PEACE SLIDES home">
-        <span className="marketing-brand-mark"><Sparkles size={18}/></span>
+        <span className="marketing-brand-mark"><img className="peace-logo-image" src="/peace-slides-logo.jpeg" alt=""/></span>
         <span>PEACE <b>SLIDES</b><small>WORSHIP PRESENTATION STUDIO</small></span>
       </a>
       <nav className={`marketing-links ${menuOpen?'open':''}`} aria-label="Main navigation">
@@ -77,6 +77,6 @@ export default function LandingPage({ onLogin, onRegister }: LandingPageProps) {
 
       <section className="peace-final-cta" id="about"><div className="peace-cta-glow"/><div className="peace-eyebrow"><span/> FOR THE MOMENTS THAT MATTER</div><h2>Make every worship<br/>presentation <em>beautiful.</em></h2><p>Bring your lyrics, your team, and your next gathering into PEACE SLIDES.</p><button className="peace-button primary" onClick={onRegister}>Create account <ArrowRight size={17}/></button></section>
     </main>
-    <footer className="peace-footer"><a className="marketing-brand" href="#home"><span className="marketing-brand-mark"><BookOpen size={17}/></span><span>PEACE <b>SLIDES</b><small>WORSHIP PRESENTATION STUDIO</small></span></a><span>Made with care for the gathered church.</span><a href="#home">Back to top <ChevronRight size={14}/></a></footer>
+    <footer className="peace-footer"><a className="marketing-brand" href="#home"><span className="marketing-brand-mark"><img className="peace-logo-image" src="/peace-slides-logo.jpeg" alt=""/></span><span>PEACE <b>SLIDES</b><small>WORSHIP PRESENTATION STUDIO</small></span></a><span>Made with care for the gathered church.</span><a href="#home">Back to top <ChevronRight size={14}/></a></footer>
   </div>;
 }
