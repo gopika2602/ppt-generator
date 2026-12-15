@@ -3,6 +3,22 @@ import type { Project } from '../types.ts';
 import { getTheme, watermarkColor } from './themes.ts';
 import { fitTextScale } from './visual.ts';
 
+let logoDataUrl: Promise<string> | undefined;
+
+function getLogoDataUrl() {
+  logoDataUrl ??= fetch('/peace-slides-logo.jpeg').then(async (response) => {
+    if (!response.ok) throw new Error('Could not load the PEACE SLIDES logo');
+    const blob = await response.blob();
+    return new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Logo conversion failed'));
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
+  });
+  return logoDataUrl;
+}
+
 function themeBackgroundSvg(themeId: string) {
   const theme = getTheme(themeId);
   const colors = theme.background.match(/#[0-9a-f]{6}/gi) ?? ['#17263b', '#202c44', '#927ca1'];
@@ -18,6 +34,8 @@ export async function exportProject(project: Project) {
   pptx.subject = project.kind === 'verse' ? 'Scripture presentation' : 'Worship presentation';
   pptx.title = project.title;
   pptx.theme = { headFontFace: project.font, bodyFontFace: project.font };
+  const showWatermark = project.kind === 'song' || (project.watermarkVisible ?? true);
+  const logo = showWatermark ? await getLogoDataUrl() : undefined;
   const backgroundCache = new Map<string, string>();
   const getBackground = async (themeId: string) => {
     if (project.backgroundDataUrl) return project.backgroundDataUrl;
@@ -41,7 +59,12 @@ export async function exportProject(project: Project) {
     slide.addImage({ data: await getBackground(slideData.themeId || project.themeId), x: 0, y: 0, w: 13.333, h: 7.5 });
     if (project.panel) slide.addShape(pptx.ShapeType.roundRect, { x: 1.05, y: 1.48, w: 11.23, h: 4.54, rectRadius: .12, fill: { color: (project.panelColor || '#10131D').replace('#', ''), transparency: 100 - project.panelOpacity }, line: { color: 'FFFFFF', transparency: 84, width: .7 } });
     slide.addText(slideData.text, { x: 1.1, y: 1.45, w: 11.13, h: 4.6, fontFace: project.font, fontSize: Math.max(10, project.fontSize * fitScale), color: project.textColor.replace('#', ''), bold: project.bold ?? true, italic: project.italic ?? false, align: project.textAlign || 'center', valign: 'middle', fit: 'shrink', margin: .12, breakLine: false, shadow: project.glow > 0 ? { type: 'outer', color: theme.accent.replace('#', ''), blur: 4, angle: 45, offset: 1, opacity: Math.min(project.glow / 100, .55) } : undefined });
-    if (project.watermarkVisible ?? true) slide.addText('PEACE SLIDES', { x: 10.05, y: 7.08, w: 2.85, h: .18, fontFace: 'Aptos', fontSize: 8, color: watermarkColor(theme.id).replace('#',''), transparency: 100 - (project.watermarkOpacity ?? 40), charSpacing: 2, align: 'right', valign: 'middle', margin: 0, breakLine: false, fit: 'shrink' });
+    if (showWatermark && logo) {
+      const opacity = project.watermarkOpacity ?? 40;
+      slide.addShape(pptx.ShapeType.roundRect, { x: 9.58, y: 6.98, w: 3.48, h: .34, rectRadius: .06, fill: { color: '10131D', transparency: 22 }, line: { color: 'FFFFFF', transparency: 84, width: .35 } });
+      slide.addImage({ data: logo, x: 9.68, y: 7.035, w: .37, h: .25, transparency: 100 - opacity });
+      slide.addText('Created with PEACE SLIDES', { x: 10.14, y: 7.055, w: 2.8, h: .21, fontFace: 'Aptos', fontSize: 8, color: watermarkColor(theme.id).replace('#',''), transparency: 100 - opacity, charSpacing: .7, align: 'left', valign: 'middle', margin: 0, breakLine: false, fit: 'shrink' });
+    }
   }
   const safeName = project.title.replace(/[\\/:*?"<>|]/g, '-').trim() || 'Worship';
   await pptx.writeFile({ fileName: `${safeName}.pptx` });
