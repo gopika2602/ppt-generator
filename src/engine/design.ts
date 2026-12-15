@@ -1,44 +1,1 @@
-import type { Theme } from '../types';
-import { themes } from './themes';
-
-const topicTerms: Record<string,string[]> = {
-  'Heavenly Clouds':['heaven','glory','angel','eternity','eternal','heavenly','рокро░ро▓рпЛроХроорпН','роороХро┐роорпИ','родрпВродро░рпН','роиро┐родрпНродро┐ропроорпН'],
-  'The Cross':['cross','calvary','sacrifice','blood','crucified','роЪро┐ро▓рпБро╡рпИ','роХро▓рпНро╡ро╛ро░ро┐','рокро▓ро┐ропро╛ропрпН','роЗро░родрпНродроорпН'],
-  'Creation of God':['creation','mountain','nature','earth','river','forest','рокроЯрпИрокрпНрокрпБ','рооро▓рпИ','роЗропро▒рпНроХрпИ','рокрпВрооро┐','роХро╛роЯрпБ'],
-  'Still Waters':['peace','rest','stillness','trust','calm','роЪрооро╛родро╛ройроорпН','роЕроорпИродро┐','роЗро│рпИрокрпНрокро╛ро▒рпБ','роироорпНрокро┐роХрпНроХрпИ','роЗро│рпИрокрпНрокро╛ро▒рпБродро▓рпН'],
-  'Royal Glory':['praise','victory','majesty','king','kingdom','triumph','ро╡рпЖро▒рпНро▒ро┐','ро╕рпНродрпЛродрпНродро┐ро░роорпН','ро░ро╛роЬро╛','роЕро░роЪро╛роЯрпНроЪро┐','родрпБродро┐'],
-  'Heavenly Sunrise':['sunrise','hope','new beginning','dawn','morning','renewal','роироорпНрокро┐роХрпНроХрпИ','рокрпБродро┐роп','роЙродропроорпН','ро╡ро┐роЯро┐ропро▓рпН','роХро╛ро▓рпИ'],
-  'Deep Worship':['prayer','surrender','repentance','reverence','humble','роЬрпЖрокроорпН','роТрокрпНрокрпБроХрпНроХрпКроЯрпБ','рооройроирпНродро┐ро░рпБроорпНрокрпБ','родро╛ро┤рпНроорпИ','роЖро░ро╛родройрпИ'],
-  'Christmas Glory':['christmas','nativity','birth of','manger','bethlehem','роХро┐ро▒ро┐ро╕рпНродрпБрооро╕рпН','рокро┐ро▒рокрпНрокрпБ','рокрпЖродрпНро▓роХрпЗроорпН','рооро╛роЯрпНроЯрпБродрпНродрпКро┤рпБро╡роорпН'],
-};
-const fontOptions=['Poppins','Montserrat','Lato','Playfair Display','Cinzel','Cormorant Garamond','Libre Baskerville'];
-export type DesignSelection={theme:Theme;font:string;textColor:string;recent:string[]};
-
-export function selectDesign(lyrics:string,favourites:string[]=[],recent:string[]=[]):DesignSelection{
-  const text=lyrics.toLocaleLowerCase();
-  const scored=themes.map(theme=>{
-    const terms=topicTerms[theme.category]||[];
-    const hits=terms.reduce((count,term)=>count+(text.includes(term.toLocaleLowerCase())?1:0),0);
-    const favorite=favourites.includes(theme.id)||favourites.includes(`theme:${theme.id}`)||favourites.includes(`background:${theme.id}`);
-    const repeated=recent.indexOf(theme.id);
-    const recencyMultiplier=repeated<0?1:Math.max(.24,.38+repeated*.18);
-    // Semantic relevance is the main signal; favourites get a moderate boost,
-    // while the final weighted draw and recency penalty keep variety.
-    const relevance=1+hits*2.7;
-    const preferenceMultiplier=favorite?1.45:1;
-    return {theme,hits,weight:relevance*preferenceMultiplier*recencyMultiplier};
-  });
-  const strongestSignal=Math.max(...scored.map(item=>item.hits));
-  // Require multiple independent lyric cues before narrowing the candidate pool;
-  // when the topic is clear, keep unrelated categories out of the draw.
-  const candidates=strongestSignal>=2?scored.filter(item=>item.hits>0):scored;
-  const total=candidates.reduce((sum,item)=>sum+item.weight,0);
-  let draw=Math.random()*total;
-  const chosen=candidates.find(item=>(draw-=item.weight)<=0)?.theme||candidates[candidates.length-1].theme;
-  const fontFavourites=favourites.map(item=>item.startsWith('font:')?item.slice(5):item).filter(item=>fontOptions.includes(item));
-  const fonts=fontOptions.map(font=>({font,weight:fontFavourites.includes(font)?2.2:1}));
-  const fontTotal=fonts.reduce((sum,item)=>sum+item.weight,0);
-  draw=Math.random()*fontTotal;
-  const font=fonts.find(item=>(draw-=item.weight)<=0)?.font||fontOptions[0];
-  return {theme:chosen,font,textColor:chosen.text||'#fffaf0',recent:[chosen.id,...recent.filter(id=>id!==chosen.id)].slice(0,5)};
-}
+YкчКx-ощ▄j╫Эвыi║┌+Кзj[hСщ▄вщэ█▀8NЛZЦЛнжыeКwм╒е╡┴╜╔╨Б╤х┴ФБьБQбХ╡ФБЇБЩ╔╜┤АЬ╕╕╜╤х┴Х╠Ьь)е╡┴╜╔╨БьБ╤бХ╡Х╠БЇБЩ╔╜┤АЬ╕╜╤бХ╡Х╠Ьь()Н╜╣═╨Б╤╜┴еНQХ╔╡╠шБIХН╜╔Рё═╤╔е╣Ь▒═╤╔е╣Эmt°АЇБь(ААЭ!ХЕ┘Х╣▒фБ▒╜╒С╠ЬщlЭбХЕ┘Х╕Ь░ЭЭ▒╜╔фЬ░ЭЕ╣ЭХ░Ь░ЭХ╤Х╔╣е╤фЬ░ЭХ╤Х╔╣Е░Ь░ЭбХЕ┘Х╣▒фЬ░ЯВ║лВ║├В║╦В╛/В║WВ║╗В╛4Ь░ЯВ║╗В║WВ║ В║╗В╛ Ь░ЯВ║УВ╛В║УВ║├В╛4Ь░ЯВ║гВ║ В║УВ╛7В║УВ║ В║┐В║╗В╛4Эt░(ААЭQбФБ╦n№т┌$z{-ощ▄j╫ЭFV╥ТУ░в6Ўч7BfЎчC╓FЧ&V7FЦЎтц╞цwVvR╙╥tVцv╞Ч6ВsЄЖfЎчDffўW&ЧFW5│╫╟┬tцўFЄ6ч2F╓Ц┬rУвЖfЎчDffўW&ЧFW5│╫╟╞╓ЎЎDfЎчE╢FЧ&V7FЦЎтц╓ЎЎE╫╟┬u╞ЦfЧ"FЧ7╞ТrУ░в&WGW&т╖FЖV╓Sж6Жў6Vт╞fЎчB╟FWЗD6Ў╞ў#ж6Жў6VтчFWЗG╟┬r6fffcr╟&V6VчCе╢6Жў6VтцЦB┬ттч&V6VчBцfЦ╟FW"ЖЦC╙цЦB╙╓6Жў6VтцЦBХ╥ч6╞Ц6RГ├RТ╞FЧ&V7FЦЎч╙░з╨
