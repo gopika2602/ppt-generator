@@ -31,6 +31,7 @@
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
+.seasonal-shell[data-season='winter']::before { content: ''; position: fixed; z-index: 0; inset: 0; pointer-events: none; background: linear-gradient(180deg,rgba(5,11,30,.12),transparent 36%,rgba(5,11,30,.12)); }
 
 .seasonal-shell[data-season='new-year'] {
   --season-accent: #e7cf9a;
@@ -193,8 +194,8 @@
   display: none;
 }
 
-.seasonal-shell[data-season='winter'] .marketing-site { background: transparent; }
-.seasonal-shell[data-season='winter'] .peace-auth-shell { background: transparent; }
+.seasonal-shell[data-season='winter'] .marketing-site,.seasonal-shell[data-season='winter'] .peace-auth-shell { position: relative; z-index: 2; background: transparent; }
+.seasonal-shell[data-season='winter'] .marketing-nav { background: rgba(8,17,45,.64); backdrop-filter: blur(16px); }
 .seasonal-shell[data-season='winter'] .peace-auth-nav { background: rgba(8,17,45,.68); }
 .seasonal-shell[data-season='winter'] .peace-auth-art { background: rgba(9,17,46,.15); border-color: rgba(222,232,255,.45); }
 .seasonal-shell[data-season='winter'] .peace-auth-art-overlay { background: linear-gradient(90deg,rgba(8,14,42,.46),rgba(13,19,53,.06)),linear-gradient(0deg,rgba(12,17,50,.44),transparent 62%); }
