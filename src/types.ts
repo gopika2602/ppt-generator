@@ -1,3 +1,5 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíÛÓ¢Ö¥¢ëiºÙbë5export type Theme = { id: string; name: string; category: string; style: string; background: string; accent: string; text: string; image?: string };
+export type Theme = { id: string; name: string; category: string; style: string; background: string; accent: string; text: string; image?: string };
 export type Section = { id: string; label: string; lines: string[] };
-export type Slide = { id: string; text: string; themeId: string; transition: striç»h‘éì¶»§q«^u›Ûˆİš[™ÎÈ›ÛÚ^™Nˆ[X™\È[™[ÜXÚ]Nˆ[X™\È[™[ÛÛÜÎˆİš[™ÎÈÛİÎˆ[X™\È^ÛÛÜˆİš[™ÎÈ[™[ˆ›ÛÛX[È™\œÙT™YÎˆİš[™ÎÈ˜XÚÙÜ›İ[™]U\›Îˆİš[™ÎÈ›ÛÎˆ›ÛÛX[È][XÏÎˆ›ÛÛX[È^[YÛÎˆ	ÛY	ß	ØÙ[\‰ß	ÜšYÚ	ÎÈØ]\›X\šÕš\ÚX›OÎˆ›ÛÛX[ÈØ]\›X\šÓÜXÚ]OÎˆ[X™\ˆNÂ
+export type Slide = { id: string; text: string; themeId: string; transition: string };
+export type Project = { id: string; title: string; kind: 'song'|'verse'; updatedAt: string; lyrics: string; sections: Section[]; slides: Slide[]; themeId: string; font: string; fontSize: number; panelOpacity: number; panelColor?: string; glow: number; textColor: string; panel: boolean; verseRef?: string; backgroundDataUrl?: string; bold?: boolean; italic?: boolean; textAlign?: 'left'|'center'|'right'; watermarkVisible?: boolean; watermarkOpacity?: number };
+
