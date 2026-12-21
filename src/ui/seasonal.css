@@ -113,14 +113,6 @@
 .winter-snowbank { position: fixed; z-index: 1; left: 266px; right: 0; bottom: 0; overflow: hidden; clip-path: polygon(0 26%,5% 8%,11% 24%,18% 3%,27% 23%,36% 7%,47% 25%,57% 2%,65% 23%,76% 7%,84% 25%,93% 5%,100% 21%,100% 100%,0 100%); background: linear-gradient(180deg,#fff 0%,#eaf2ff 37%,#bac9ee 100%); filter: drop-shadow(0 -5px 15px rgba(224,237,255,.42)); transition: height .7s ease; opacity: .89; }
 .winter-snowbank::before,.winter-snowbank::after { content: ''; position: absolute; inset: 13% 0 auto; height: 21px; background: radial-gradient(ellipse at 10% 100%,#fff 0 40%,transparent 43%),radial-gradient(ellipse at 31% 100%,#faffff 0 36%,transparent 39%),radial-gradient(ellipse at 58% 100%,#fff 0 38%,transparent 41%),radial-gradient(ellipse at 83% 100%,#f3f8ff 0 39%,transparent 42%); }
 .winter-snowbank::after { inset: auto 0 0; height: 12px; background: linear-gradient(#c6d4f3,#8d9fcd); opacity: .55; }
-.winter-santa { position: fixed; z-index: 1; left: 266px; bottom: 8px; width: 105px; height: 126px; animation: santa-sweep-cycle 30s linear infinite; filter: drop-shadow(0 4px 6px #1217358c); }
-.winter-santa svg { width: 100%; height: 100%; overflow: visible; }
-.santa-walker { transform-origin: 70px 112px; animation: santa-step .55s ease-in-out infinite alternate; }
-.santa-broom { transform-box: fill-box; transform-origin: top left; animation: santa-broom-sweep 1.25s ease-in-out infinite alternate; }
-@keyframes santa-sweep-cycle { 0%{transform:translateX(-120px)} 13%{transform:translateX(4vw)} 35%{transform:translateX(33vw)} 59%{transform:translateX(67vw)} 77%{transform:translateX(112vw)} 100%{transform:translateX(112vw)} }
-@keyframes santa-step { to { transform: translateY(-3px) rotate(-1deg); } }
-@keyframes santa-broom-sweep { to { transform: rotate(-27deg) translateX(-5px); } }
-.winter-effects.reduced-motion .winter-santa { display: none; }
 .winter-effects.reduced-motion .winter-snowbank { height: 22px!important; transition: none; }
 .winter-effects.reduced-motion .winter-snowfall { opacity: .28; }
 
@@ -130,9 +122,7 @@
   .winter-welcome { min-height: 330px; }
   .winter-workspace { padding: 14px; border-radius: 19px; }
   .winter-snowbank { left: 0; }
-  .winter-santa { left: 0; width: 84px; height: 104px; }
 }
-@media (max-width: 840px) { .seasonal-shell:has(.sidebar.mobile-open) .winter-santa { visibility: hidden; } }
 @media (max-width: 560px) {
   .seasonal-shell[data-season='winter'] { background-attachment: scroll; background-position: 62% center; }
   .seasonal-shell[data-season='winter'] .sidebar { background: rgba(7,17,48,.88); }
@@ -152,8 +142,6 @@
   .winter-card { min-height: 138px; }
   .winter-signoff { font-size: 14px; }
   .winter-snowbank { max-height: 38px; }
-  .winter-santa { width: 68px; height: 88px; bottom: 4px; }
-  @keyframes santa-sweep-cycle { 0%{transform:translateX(-80px)} 13%{transform:translateX(2vw)} 35%{transform:translateX(33vw)} 59%{transform:translateX(67vw)} 77%{transform:translateX(112vw)} 100%{transform:translateX(112vw)} }
 }
 
 .seasonal-shell .marketing-nav,
