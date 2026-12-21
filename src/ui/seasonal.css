@@ -218,6 +218,8 @@
   .seasonal-shell[data-season='winter'] .peace-slide-glass span { font-size: 6px; letter-spacing: 1px; }
 }
 @media (max-width: 650px) {
+  .seasonal-shell[data-season='winter'] { background-image: none; }
+  .seasonal-shell[data-season='winter']::before { background: linear-gradient(180deg,rgba(5,11,30,.12),transparent 36%,rgba(5,11,30,.12)),url('/winter-wonderland-photo.jpg') 62% center / cover no-repeat; }
   .seasonal-shell[data-season='winter'] .peace-hero { padding-top: clamp(130px, 24vh, 230px); }
   .seasonal-shell[data-season='winter'] .peace-hero-shade { background: linear-gradient(180deg,transparent 0%,rgba(8,13,39,.43) 34%,rgba(8,13,39,.58) 100%); }
 }
